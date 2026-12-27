@@ -211,6 +211,31 @@
       letter-spacing: 0.8px;
     }
 
+    /* ================= INFO BANNER (GAME RUNNING / WAITING) ================= */
+    .info-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #fff3c4 0%, #ffe082 100%);
+      border: 3px solid #9c5a0e;
+      border-radius: 14px;
+      padding: 6px 14px;
+      margin-bottom: 6px;
+      font-size: clamp(12px, 1.6vw, 14px);
+      font-weight: 700;
+      color: #6b3504;
+      box-shadow: 0 4px 0 rgba(120, 62, 8, 0.45);
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .info-banner.show { display: flex; }
+    .info-banner.alert {
+      background: linear-gradient(180deg, #ffe0b2 0%, #ffb74d 100%);
+      border-color: #a84300;
+      color: #5c2000;
+    }
+
     /* ================= FLOATING TOP-RIGHT AUDIO & STATUS ================= */
     .top-corner-controls {
       position: fixed;
@@ -281,7 +306,6 @@
       padding: 12px;
     }
 
-    /* Left Panel: Preview + KAMU SIAPA? + 5 Names */
     .left-profile {
       align-items: center;
       justify-content: space-between;
@@ -356,9 +380,7 @@
       justify-content: center;
       gap: 4px;
     }
-    .name-btn:last-child {
-      grid-column: span 2;
-    }
+    .name-btn:last-child { grid-column: span 2; }
     .name-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8c5120; }
     .name-btn.selected {
       background: linear-gradient(180deg, #69d85b 0%, #3ca637 100%);
@@ -378,10 +400,7 @@
       right: 4px;
     }
 
-    /* Right Panel: 1 Single Header "PILIH GAMBAR KAMU YA" + 50 Avatars */
-    .right-gallery {
-      gap: 10px;
-    }
+    .right-gallery { gap: 10px; }
 
     .gallery-header-bar {
       background: linear-gradient(180deg, #c67c33 0%, #99551c 100%);
@@ -567,12 +586,12 @@
     }
 
     .mat-center-info {
-      background: rgba(255, 248, 226, 0.94);
+      background: rgba(255, 248, 226, 0.95);
       border: 4px solid #7d451b;
       border-radius: 22px;
       padding: 12px 20px;
       box-shadow: 0 6px 0 rgba(87,45,14,0.65);
-      max-width: 340px;
+      max-width: 380px;
     }
     .mat-center-info h2 {
       margin: 0 0 4px 0;
@@ -586,25 +605,35 @@
       font-weight: 600;
     }
 
-    .countdown-overlay {
+    .countdown-overlay, .waiting-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(34, 18, 5, 0.55);
+      background: rgba(34, 18, 5, 0.65);
       border-radius: 28px;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       z-index: 30;
-      backdrop-filter: blur(2px);
+      backdrop-filter: blur(2.5px);
+      padding: 18px;
+      text-align: center;
     }
-    .countdown-overlay.show { display: flex; }
+    .countdown-overlay.show, .waiting-overlay.show { display: flex; }
     .countdown-num {
       font-size: clamp(64px, 14vh, 110px);
       font-weight: 700;
       color: #ffe45e;
       text-shadow: 0 6px 0 #9c4a08, 0 0 24px rgba(255,220,70,0.8);
       animation: popScale 0.8s ease;
+    }
+    .waiting-card {
+      background: linear-gradient(180deg, #fff9e8 0%, #f5dfb4 100%);
+      border: 4px solid #7d451b;
+      border-radius: 22px;
+      padding: 16px 22px;
+      max-width: 390px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
     }
     @keyframes popScale {
       0% { transform: scale(0.4); opacity: 0; }
@@ -668,9 +697,11 @@
       padding: 2px 9px;
       border-radius: 999px;
       color: #fff;
+      white-space: nowrap;
     }
     .seat-status.ready { background: #2ecc71; }
     .seat-status.waiting { background: #e67e22; }
+    .seat-status.urgent { background: #e74c3c; }
     .seat-plus {
       font-size: 22px;
       color: #9c5a27;
@@ -684,12 +715,11 @@
       align-items: center;
       padding: 6px 4px 2px;
       flex-shrink: 0;
+      gap: 8px;
     }
 
     /* ================= SCREEN 3: UNO GAMEPLAY ================= */
-    #screen-game {
-      justify-content: space-between;
-    }
+    #screen-game { justify-content: space-between; }
 
     .game-topbar {
       display: flex;
@@ -698,6 +728,7 @@
       padding-right: 130px;
       flex-shrink: 0;
       z-index: 25;
+      flex-wrap: wrap;
     }
 
     .game-table-area {
@@ -726,7 +757,6 @@
       gap: 22px;
     }
 
-    /* Turn Direction Ring */
     .direction-indicator {
       position: absolute;
       top: 10px;
@@ -754,7 +784,6 @@
       display: inline-block;
     }
 
-    /* Opponents around table */
     .opp-badge {
       position: absolute;
       background: linear-gradient(180deg, #fff9e8 0%, #f3dfb8 100%);
@@ -798,7 +827,6 @@
     .opp-name { font-size: 13px; font-weight: 700; color: #4a2408; }
     .opp-cards { font-size: 11px; font-weight: 700; color: #b8421b; }
 
-    /* Chat Bubble near avatar */
     .chat-bubble-pop {
       position: absolute;
       bottom: calc(100% + 8px);
@@ -890,7 +918,6 @@
       color: #5c2c0b;
     }
 
-    /* Dramatic Card Effect Flash */
     .fx-toast {
       position: absolute;
       top: 50%;
@@ -911,7 +938,6 @@
       transform: translate(-50%, -62%) scale(1.08);
     }
 
-    /* Bottom Hand & Action Controls */
     .game-bottom-dock {
       display: flex;
       align-items: flex-end;
@@ -1067,7 +1093,7 @@
       padding: 20px;
       text-align: center;
       box-shadow: 0 12px 28px rgba(0,0,0,0.4);
-      max-width: 380px;
+      max-width: 400px;
       width: 100%;
     }
     .color-picker-grid {
@@ -1092,7 +1118,39 @@
     .color-pick-btn.green { background: #27ae60; }
     .color-pick-btn.yellow { background: #f1c40f; color: #5c2e06; }
 
-    /* Responsive tweaks for portrait mobile */
+    .waiting-notice-box {
+      display: none;
+      background: #fff3cd;
+      border: 2.5px solid #d97706;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #78350f;
+    }
+    .waiting-notice-box.show { display: block; }
+
+    /* Global Toast */
+    #global-toast {
+      position: fixed;
+      top: calc(58px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: rgba(54, 27, 8, 0.94);
+      color: #ffe885;
+      border: 2.5px solid #f0b143;
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      text-align: center;
+      max-width: 90vw;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
+
     @media (max-width: 720px) {
       .setup-grid {
         grid-template-columns: 1fr;
@@ -1141,10 +1199,7 @@
         </linearGradient>
       </defs>
 
-      <!-- Sky -->
       <rect width="1280" height="320" fill="url(#skyGrad)"/>
-
-      <!-- Sun -->
       <circle cx="1120" cy="90" r="46" fill="#fff199" opacity="0.9"/>
       <circle cx="1120" cy="90" r="62" fill="#fff5b8" opacity="0.32"/>
 
@@ -1164,7 +1219,6 @@
         <ellipse cx="108" cy="54" rx="26" ry="14" fill="#fff"/>
       </g>
 
-      <!-- Distant Hills -->
       <path d="M0,260 Q280,185 560,245 T1280,225 L1280,720 L0,720 Z" fill="url(#hillBack)"/>
 
       <!-- Clear Flowing River -->
@@ -1173,7 +1227,7 @@
       <path class="river-sparkle" d="M0,342 Q280,300 580,344 T1280,324" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
       <path class="river-sparkle-2" d="M20,362 Q320,326 640,364 T1280,348" fill="none" stroke="#e3fbff" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
 
-      <!-- 3 Swimming Ducks in the River -->
+      <!-- 3 Swimming Ducks -->
       <g class="duck-1">
         <ellipse cx="260" cy="348" rx="16" ry="9" fill="#ffe14d" stroke="#b37b00" stroke-width="2"/>
         <circle cx="272" cy="338" r="8" fill="#ffe14d" stroke="#b37b00" stroke-width="2"/>
@@ -1193,11 +1247,10 @@
         <circle cx="491" cy="347" r="1.3" fill="#2c1a08"/>
       </g>
 
-      <!-- Foreground Grass Meadow -->
       <path d="M0,382 Q340,362 660,388 T1280,374 L1280,720 L0,720 Z" fill="#6bc94a"/>
       <path d="M0,450 Q420,425 840,458 T1280,440 L1280,720 L0,720 Z" fill="#5ab93b"/>
 
-      <!-- Swaying Trees Left & Right -->
+      <!-- Swaying Trees -->
       <g class="tree-sway">
         <rect x="64" y="210" width="26" height="115" rx="8" fill="#8b5126"/>
         <circle cx="77" cy="190" r="56" fill="#3fa335"/>
@@ -1213,7 +1266,7 @@
         <circle cx="1188" cy="152" r="38" fill="#66d452"/>
       </g>
 
-      <!-- 3 Hopping Chicks (Left Meadow) -->
+      <!-- 3 Hopping Chicks -->
       <g class="chick-hop">
         <circle cx="165" cy="415" r="11" fill="#ffeb55" stroke="#c49400" stroke-width="2"/>
         <polygon points="175,413 182,416 175,419" fill="#ff7b00"/>
@@ -1230,7 +1283,7 @@
         <circle cx="238" cy="414" r="1.5" fill="#2c1a08"/>
       </g>
 
-      <!-- 2 Playing Rabbits (Right Meadow) -->
+      <!-- 2 Playing Rabbits -->
       <g class="rabbit-play">
         <ellipse cx="1010" cy="420" rx="14" ry="10" fill="#ffffff" stroke="#b5a596" stroke-width="2"/>
         <circle cx="1022" cy="412" r="9" fill="#ffffff" stroke="#b5a596" stroke-width="2"/>
@@ -1246,7 +1299,7 @@
         <circle cx="1051" cy="418" r="1.6" fill="#2c1a08"/>
       </g>
 
-      <!-- 2 Playing Kittens (Center-Right Behind Bushes) -->
+      <!-- 2 Playing Kittens -->
       <g class="kitten-play">
         <ellipse cx="890" cy="416" rx="14" ry="9" fill="#ffb86b" stroke="#9e5a16" stroke-width="2"/>
         <circle cx="902" cy="407" r="9" fill="#ffb86b" stroke="#9e5a16" stroke-width="2"/>
@@ -1270,8 +1323,9 @@
       <span class="sync-dot" id="sync-dot"></span>
       <span id="sync-text">Online</span>
     </div>
-    <button class="btn-icon" id="btn-audio-toggle" title="Musik & Suara">🔊</button>
+    <button class="btn-icon" id="btn-audio-toggle" title="Musik &amp; Suara">🔊</button>
   </div>
+  <div id="global-toast"></div>
 
   <!-- ================= MAIN APP CONTAINER ================= -->
   <div id="app">
@@ -1286,8 +1340,12 @@
         </div>
       </div>
 
+      <!-- Info jika permainan sedang berlangsung -->
+      <div class="info-banner alert" id="setup-running-banner">
+        ⏳ Permainan sedang berlangsung! Kamu tetap bisa pilih nama &amp; gambar dulu, lalu harap tunggu sampai ronde ini selesai ya.
+      </div>
+
       <div class="setup-grid">
-        <!-- Left Panel: Preview + KAMU SIAPA? + 5 Family Names -->
         <div class="wood-panel left-profile">
           <div class="preview-label">PREVIEW</div>
           <div class="preview-ring" id="preview-avatar"></div>
@@ -1295,7 +1353,6 @@
           <div class="name-list" id="name-list"></div>
         </div>
 
-        <!-- Right Panel: 1 Single Header "PILIH GAMBAR KAMU YA" + 50 Choices -->
         <div class="wood-panel right-gallery">
           <div class="gallery-header-bar">
             <div class="gallery-header-title">PILIH GAMBAR KAMU YA</div>
@@ -1314,21 +1371,34 @@
       <div class="lobby-topbar">
         <div class="lobby-topbar-left">
           <button class="btn-wood-sm" id="btn-back-setup">‹ Ganti Nama</button>
-          <button class="btn-orange" id="btn-add-bot">+ Tambah Bot</button>
-          <button class="btn-wood-sm" id="btn-clear-bots">Hapus Bot</button>
         </div>
       </div>
+
+      <!-- Info jika ada pemain yang menunggu setelah game selesai -->
+      <div class="info-banner" id="lobby-waiting-banner"></div>
 
       <div class="picnic-arena">
         <div class="picnic-mat">
           <div class="mat-center-info">
             <h2>PILIH TEMPAT DUDUK</h2>
-            <p id="lobby-hint">Minimal 2 pemain duduk &amp; READY, game otomatis mulai dalam 3 detik!</p>
+            <p id="lobby-hint">Tap kursi kosong lalu tekan <strong>SAYA READY!</strong> dalam 10 detik. Minimal 2 orang Ready, game auto mulai!</p>
           </div>
 
+          <!-- Countdown 3-2-1 -->
           <div class="countdown-overlay" id="countdown-overlay">
             <div style="color:#fff;font-weight:700;font-size:18px;letter-spacing:1px;">SEMUA SIAP! MULAI DALAM...</div>
             <div class="countdown-num" id="countdown-num">3</div>
+          </div>
+
+          <!-- Overlay untuk yang terlambat masuk saat game berlangsung -->
+          <div class="waiting-overlay" id="waiting-overlay">
+            <div class="waiting-card">
+              <div style="font-size:38px;">⏳🎮</div>
+              <h2 style="margin:6px 0;color:#6b3b18;">PERMAINAN SEDANG BERLANGSUNG</h2>
+              <p id="waiting-overlay-text" style="margin:0;font-size:14px;color:#8a5125;font-weight:600;">
+                Harap tunggu sampai permainan selesai ya! Kamu sudah masuk daftar tunggu dan akan langsung bisa pilih kursi begitu ronde ini berakhir.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -1351,6 +1421,7 @@
       <div class="game-topbar">
         <button class="btn-wood-sm" id="btn-leave-game">‹ Ruang Kursi</button>
         <div class="sync-badge" id="turn-banner">Giliran: -</div>
+        <div class="sync-badge" id="game-waiting-pill" style="display:none;background:#fff3cd;border-color:#d97706;color:#78350f;"></div>
       </div>
 
       <div class="game-table-area">
@@ -1361,7 +1432,6 @@
             <span class="active-color-pill" id="active-color-pill"></span>
           </div>
 
-          <!-- Draw Deck -->
           <div class="draw-pile-wrap">
             <div class="uno-card back" id="draw-deck-btn">
               <div class="uno-card-val" style="font-size:18px;">UNO</div>
@@ -1369,7 +1439,6 @@
             <div class="pile-label" id="deck-count-label">Ambil Kartu</div>
           </div>
 
-          <!-- Discard Pile -->
           <div class="draw-pile-wrap">
             <div id="discard-pile-slot"></div>
             <div class="pile-label" id="pending-draw-label">Meja</div>
@@ -1378,11 +1447,9 @@
           <div class="fx-toast" id="fx-toast"></div>
         </div>
 
-        <!-- Dynamic Opponent Badges -->
         <div id="opponents-layer"></div>
       </div>
 
-      <!-- Bottom Hand & Controls -->
       <div class="game-bottom-dock">
         <button class="btn-chat-open" id="btn-chat-open" title="Chat &amp; Emote">💬</button>
         <div class="my-hand-bar" id="my-hand-bar"></div>
@@ -1424,8 +1491,9 @@
     <div class="modal-box">
       <div style="font-size:48px;">🏆🎉</div>
       <h2 id="winner-title" style="margin:6px 0;color:#6b3b18;">PEMENANG!</h2>
-      <p id="winner-sub" style="margin:0 0 16px;color:#8a5125;font-weight:600;"></p>
-      <button class="btn-primary" id="btn-play-again">MAIN LAGI!</button>
+      <p id="winner-sub" style="margin:0 0 12px;color:#8a5125;font-weight:600;"></p>
+      <div class="waiting-notice-box" id="winner-waiting-notice"></div>
+      <button class="btn-primary" id="btn-play-again">KEMBALI KE RUANG KURSI</button>
     </div>
   </div>
 
@@ -1434,7 +1502,7 @@
        1. FIREBASE REALTIME DATABASE CONFIG (NO LOGIN, AUTO-CONNECT)
        ===================================================================== */
     const FIREBASE_DB_URL = "https://lauma-board-game-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const ROOM_PATH = "lauma_family_room_v1";
+    const ROOM_PATH = "lauma_family_room_v2";
 
     let db = null;
     let roomRef = null;
@@ -1453,7 +1521,7 @@
     ];
 
     /* =====================================================================
-       2. 50 CUTE KIDS-FRIENDLY CARTOON SVG AVATARS
+       2. 50 CUTE KIDS-FRIENDLY CARTOON SVG AVATARS (PELANGI -> SALJU)
        ===================================================================== */
     const AVATAR_SPECS = [
       // 15 Hewan
@@ -1472,11 +1540,11 @@
       { id:12, name:"Unicorn", bg:"#fce4ec", emoji:"🦄", ring:"#f06292" },
       { id:13, name:"Lumba", bg:"#e1f5fe", emoji:"🐬", ring:"#29b6f6" },
       { id:14, name:"Kupu", bg:"#f3e5f5", emoji:"🦋", ring:"#ba68c8" },
-      // 15 Emoticon
+      // 15 Emoticon (id 18 diganti dari Pelangi menjadi Salju)
       { id:15, name:"Ceria", bg:"#fff9c4", emoji:"😄", ring:"#fbc02d" },
       { id:16, name:"Keren", bg:"#e3f2fd", emoji:"😎", ring:"#1976d2" },
       { id:17, name:"Bintang", bg:"#fff8e1", emoji:"🤩", ring:"#ffa000" },
-      { id:18, name:"Pelangi", bg:"#e0f7fa", emoji:"🌈", ring:"#00acc1" },
+      { id:18, name:"Salju", bg:"#e3f2fd", emoji:"❄️", ring:"#4fc3f7" },
       { id:19, name:"Ngakak", bg:"#fff3e0", emoji:"😂", ring:"#fb8c00" },
       { id:20, name:"Cinta", bg:"#fce4ec", emoji:"😍", ring:"#e91e63" },
       { id:21, name:"Pesta", bg:"#f3e5f5", emoji:"🥳", ring:"#8e24aa" },
@@ -1499,7 +1567,7 @@
       { id:37, name:"H2H Aqua", bg:"#d6f5ff", type:"chibi", hair:"#00a6cc", dress:"#3dc7e6", badge:"🎵" },
       { id:38, name:"H2H Coral", bg:"#ffe0db", type:"chibi", hair:"#e85a4f", dress:"#ff8278", badge:"❤️" },
       { id:39, name:"H2H Star", bg:"#e3e6ff", type:"chibi", hair:"#5462e6", dress:"#7d89ff", badge:"🌟" },
-      // 10 Unit Tambang (Mining Trucks & Heavy Equipment)
+      // 10 Unit Tambang
       { id:40, name:"Excavator", bg:"#fff4cc", type:"mining", color:"#f5b700", icon:"exca" },
       { id:41, name:"Dump HD", bg:"#ffe8cc", type:"mining", color:"#ff8c00", icon:"hd" },
       { id:42, name:"Dozer", bg:"#fff7cc", type:"mining", color:"#e6ac00", icon:"dozer" },
@@ -1571,34 +1639,61 @@
     }
 
     /* =====================================================================
-       3. AUDIO ENGINE: MUSIK PEDESAAN V2 (72 BPM, VIOLIN + NYLON GUITAR +
-          CELLO + FLUTE + WIND/BIRDS/RIVER) + IPHONE CLICK + CARD FX
+       3. AUDIO ENGINE V2 (APPROVED): 72 BPM SLOW RELAXING COUNTRYSIDE
+          VIOLIN (VIBRATO) + NYLON GUITAR + CELLO + FLUTE + WARM REVERB
+          + WIND, FLOWING RIVER & BIRDS AMBIENCE + IPHONE CLICK + CARD FX
        ===================================================================== */
     const SoundEngine = (() => {
       let ctx = null;
       let masterGain = null;
+      let musicBus = null;
+      let reverbBus = null;
       let enabled = true;
       let musicRunning = false;
       let stepTimer = null;
       let ambienceTimer = null;
+      let windGainNode = null;
       let stepIdx = 0;
 
-      // 32-bar 4-section relaxing countryside melody (A, B, C, D) in C Major / A Minor
-      const MELODY_NOTES = [
-        // A
-        523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00,
-        // B
-        493.88, 523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25,
-        // C
-        880.00, 783.99, 659.25, 587.33, 659.25, 523.25, 440.00, 392.00,
-        // D
-        523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 587.33, 523.25
+      // 32-bar rich 4-section melody (A: Morning Breeze, B: Sunny Meadow, C: River Bridge, D: Warm Sunset)
+      const N = {
+        G3:196.00, A3:220.00, B3:246.94,
+        C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+        C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00
+      };
+
+      const VIOLIN_SECTIONS = [
+        // Bagian A (Warm & Gentle)
+        N.E5, null, N.G5, N.E5, N.D5, null, N.C5, null,
+        N.A4, null, N.C5, N.E5, N.D5, null, null, null,
+        // Bagian B (Flowing & Lyrical)
+        N.C5, N.D5, N.E5, N.G5, N.A5, null, N.G5, N.E5,
+        N.F5, N.E5, N.D5, N.C5, N.D5, null, null, null,
+        // Bagian C (Playful Bridge)
+        N.G5, null, N.E5, N.D5, N.C5, N.D5, N.E5, null,
+        N.A4, N.C5, N.D5, N.E5, N.G5, null, N.E5, null,
+        // Bagian D (Peaceful Resolution)
+        N.F5, N.E5, N.D5, N.C5, N.A4, null, N.C5, N.D5,
+        N.E5, null, N.D5, N.C5, N.C5, null, null, null
       ];
-      const BASS_CHORDS = [
-        [130.81, 196.00, 261.63, 329.63], // C
-        [110.00, 164.81, 220.00, 261.63], // Am
-        [174.61, 220.00, 261.63, 349.23], // F
-        [196.00, 246.94, 293.66, 392.00]  // G
+
+      const FLUTE_COUNTER = [
+        null, null, null, N.C5, null, N.B4, null, N.G4,
+        null, N.E4, null, null, null, N.B4, N.A4, N.G4,
+        null, null, N.G5, null, null, N.E5, null, N.C5,
+        null, null, N.A4, null, null, N.G4, N.A4, N.B4
+      ];
+
+      // 8-chord progression cycling smoothly
+      const CHORDS = [
+        { bass: 130.81, arp: [261.63, 329.63, 392.00, 523.25] }, // C
+        { bass: 110.00, arp: [220.00, 261.63, 329.63, 440.00] }, // Am
+        { bass: 174.61, arp: [261.63, 349.23, 440.00, 523.25] }, // F
+        { bass: 196.00, arp: [246.94, 293.66, 392.00, 493.88] }, // G
+        { bass: 164.81, arp: [246.94, 329.63, 392.00, 493.88] }, // Em
+        { bass: 110.00, arp: [220.00, 261.63, 329.63, 440.00] }, // Am
+        { bass: 146.83, arp: [220.00, 293.66, 349.23, 440.00] }, // Dm
+        { bass: 196.00, arp: [246.94, 293.66, 392.00, 493.88] }  // G
       ];
 
       function init() {
@@ -1607,75 +1702,149 @@
           if (!AC) return;
           ctx = new AC();
           masterGain = ctx.createGain();
-          masterGain.gain.value = enabled ? 0.55 : 0;
+          masterGain.gain.value = enabled ? 0.62 : 0;
           masterGain.connect(ctx.destination);
+
+          musicBus = ctx.createGain();
+          musicBus.gain.value = 0.85;
+          musicBus.connect(masterGain);
+
+          // Warm subtle stereo-like delay reverb bus
+          const delay = ctx.createDelay();
+          delay.delayTime.value = 0.34;
+          const fb = ctx.createGain();
+          fb.gain.value = 0.28;
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = 1800;
+          reverbBus = ctx.createGain();
+          reverbBus.gain.value = 0.35;
+
+          musicBus.connect(delay);
+          delay.connect(lp);
+          lp.connect(fb);
+          fb.connect(delay);
+          lp.connect(reverbBus);
+          reverbBus.connect(masterGain);
         }
         if (ctx.state === "suspended") ctx.resume();
         if (!musicRunning && enabled) startMusic();
       }
 
-      function playViolin(freq, dur, vol = 0.09) {
+      function startNatureAmbience() {
+        if (windGainNode || !ctx) return;
+        const len = ctx.sampleRate * 3;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (lastOut + 0.02 * white) / 1.02; // soft pink/brown breeze & river
+          lastOut = data[i];
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+
+        const windFilter = ctx.createBiquadFilter();
+        windFilter.type = "bandpass";
+        windFilter.frequency.value = 460;
+        windFilter.Q.value = 0.9;
+
+        const riverFilter = ctx.createBiquadFilter();
+        riverFilter.type = "highpass";
+        riverFilter.frequency.value = 950;
+
+        const wg = ctx.createGain();
+        wg.gain.value = 0.09;
+        const rg = ctx.createGain();
+        rg.gain.value = 0.028;
+
+        src.connect(windFilter).connect(wg).connect(masterGain);
+        src.connect(riverFilter).connect(rg).connect(masterGain);
+        src.start();
+        windGainNode = wg;
+      }
+
+      function playViolin(freq, dur) {
         if (!ctx || !enabled) return;
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const lfo = ctx.createOscillator();
-        const lfoGain = ctx.createGain();
-        const filter = ctx.createBiquadFilter();
+        const lfoG = ctx.createGain();
+        const filt = ctx.createBiquadFilter();
         const g = ctx.createGain();
 
         osc.type = "sawtooth";
         osc.frequency.setValueAtTime(freq, now);
-        lfo.frequency.value = 5.2;
-        lfoGain.gain.value = freq * 0.008;
-        lfo.connect(lfoGain).connect(osc.frequency);
+        lfo.frequency.value = 5.4;
+        lfoG.gain.value = freq * 0.0085;
+        lfo.connect(lfoG).connect(osc.frequency);
 
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1450, now);
+        filt.type = "lowpass";
+        filt.frequency.setValueAtTime(1550, now);
 
-        g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(vol, now + 0.14);
-        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        g.gain.setValueAtTime(0.0008, now);
+        g.gain.linearRampToValueAtTime(0.075, now + 0.16);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
 
-        osc.connect(filter).connect(g).connect(masterGain);
+        osc.connect(filt).connect(g).connect(musicBus);
         osc.start(now); lfo.start(now);
         osc.stop(now + dur + 0.05); lfo.stop(now + dur + 0.05);
       }
 
-      function playNylonGuitar(freq, vol = 0.11) {
+      function playNylonGuitar(freq) {
         if (!ctx || !enabled) return;
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
+        const filt = ctx.createBiquadFilter();
         const g = ctx.createGain();
 
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, now);
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1800, now);
-        filter.frequency.exponentialRampToValueAtTime(420, now + 0.6);
+        filt.type = "lowpass";
+        filt.frequency.setValueAtTime(2100, now);
+        filt.frequency.exponentialRampToValueAtTime(480, now + 0.72);
 
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(vol, now + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+        g.gain.linearRampToValueAtTime(0.105, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
 
-        osc.connect(filter).connect(g).connect(masterGain);
-        osc.start(now); osc.stop(now + 0.75);
+        osc.connect(filt).connect(g).connect(musicBus);
+        osc.start(now); osc.stop(now + 0.9);
       }
 
-      function playCello(freq, dur, vol = 0.07) {
+      function playCello(freq, dur) {
         if (!ctx || !enabled) return;
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
+        const filt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        filt.type = "lowpass";
+        filt.frequency.value = 460;
+
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.095, now + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        osc.connect(filt).connect(g).connect(musicBus);
+        osc.start(now); osc.stop(now + dur + 0.04);
+      }
+
+      function playFlute(freq, dur) {
+        if (!ctx || !enabled) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(freq, now);
-        filter.type = "lowpass";
-        filter.frequency.value = 520;
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(vol, now + 0.12);
+        g.gain.linearRampToValueAtTime(0.045, now + 0.1);
         g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        osc.connect(filter).connect(g).connect(masterGain);
+        osc.connect(g).connect(musicBus);
         osc.start(now); osc.stop(now + dur + 0.04);
       }
 
@@ -1685,45 +1854,48 @@
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = "sine";
-        const base = 2400 + Math.random() * 1100;
+        const base = 2450 + Math.random() * 1100;
         osc.frequency.setValueAtTime(base, now);
         osc.frequency.exponentialRampToValueAtTime(base * 1.32, now + 0.07);
-        osc.frequency.exponentialRampToValueAtTime(base * 0.92, now + 0.16);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.9, now + 0.16);
         g.gain.setValueAtTime(0.001, now);
         g.gain.linearRampToValueAtTime(0.032, now + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
         osc.connect(g).connect(masterGain);
-        osc.start(now); osc.stop(now + 0.2);
+        osc.start(now); osc.stop(now + 0.21);
       }
 
       function startMusic() {
         if (musicRunning) return;
         musicRunning = true;
-        // 72 BPM -> eighth-note ~ 416ms
+        startNatureAmbience();
+        // 72 BPM -> eighth-note = 416.6ms
         stepTimer = setInterval(() => {
           if (!enabled || !ctx || ctx.state !== "running") return;
-          const chord = BASS_CHORDS[Math.floor(stepIdx / 4) % BASS_CHORDS.length];
-          // Nylon guitar arpeggio on every step
-          playNylonGuitar(chord[stepIdx % 4] * 1.5, 0.09);
-          // Cello bass on bar start
-          if (stepIdx % 4 === 0) playCello(chord[0], 1.5, 0.09);
-          // Violin melody on every 2nd step
-          if (stepIdx % 2 === 0) {
-            const note = MELODY_NOTES[(stepIdx / 2) % MELODY_NOTES.length];
-            playViolin(note, 0.95, 0.075);
-          }
-          // Soft flute sparkle occasionally
-          if (stepIdx % 8 === 6) {
-            const note = MELODY_NOTES[(stepIdx / 2) % MELODY_NOTES.length];
-            playCello(note * 2, 0.7, 0.03);
-          }
+          const chord = CHORDS[Math.floor(stepIdx / 8) % CHORDS.length];
+          // Nylon guitar fingerpicking arpeggio
+          const arpPattern = [0, 1, 2, 3, 2, 1, 3, 2];
+          playNylonGuitar(chord.arp[arpPattern[stepIdx % 8]]);
+
+          // Warm Cello bass on beat 1 & 5
+          if (stepIdx % 8 === 0) playCello(chord.bass, 1.8);
+          if (stepIdx % 8 === 4) playCello(chord.bass * 1.5, 1.4);
+
+          // Expressive Violin 4-section melody
+          const vNote = VIOLIN_SECTIONS[stepIdx % VIOLIN_SECTIONS.length];
+          if (vNote) playViolin(vNote, 1.15);
+
+          // Soft Flute counter-melody
+          const fNote = FLUTE_COUNTER[stepIdx % FLUTE_COUNTER.length];
+          if (fNote) playFlute(fNote, 0.85);
+
           stepIdx++;
         }, 416);
 
         ambienceTimer = setInterval(() => {
           if (!enabled || !ctx || ctx.state !== "running") return;
-          if (Math.random() < 0.55) playBirdChirp();
-        }, 3200);
+          if (Math.random() < 0.6) playBirdChirp();
+        }, 3100);
       }
 
       function clickIphone() {
@@ -1794,7 +1966,7 @@
       function toggle() {
         enabled = !enabled;
         init();
-        if (masterGain && ctx) masterGain.gain.setValueAtTime(enabled ? 0.55 : 0, ctx.currentTime);
+        if (masterGain && ctx) masterGain.gain.setValueAtTime(enabled ? 0.62 : 0, ctx.currentTime);
         return enabled;
       }
 
@@ -1802,7 +1974,7 @@
     })();
 
     /* =====================================================================
-       4. APP & MULTIPLAYER STATE
+       4. APP & MULTIPLAYER STATE (WAITING QUEUE + 10s SEAT TIMEOUT)
        ===================================================================== */
     const DEVICE_ID = localStorage.getItem("lauma_device_id") || ("dev_" + Math.random().toString(36).slice(2, 10));
     localStorage.setItem("lauma_device_id", DEVICE_ID);
@@ -1813,14 +1985,22 @@
     let pendingWildCardIdx = null;
     let countdownTimer = null;
     let countdownVal = 3;
-    let botTurnTimer = null;
 
     let roomState = {
       seats: [null, null, null, null, null],
       phase: "lobby", // 'lobby' | 'playing' | 'ended'
       game: null,
-      chats: []
+      chats: [],
+      waiting: {} // { [name]: { name, avatar, ts } }
     };
+
+    function showGlobalToast(msg) {
+      const el = document.getElementById("global-toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
 
     function initFirebase() {
       try {
@@ -1843,10 +2023,11 @@
                 seats: [0,1,2,3,4].map(i => (val.seats && val.seats[i]) ? val.seats[i] : null),
                 phase: val.phase || "lobby",
                 game: val.game || null,
-                chats: val.chats ? Object.values(val.chats).slice(-20) : []
+                chats: val.chats ? Object.values(val.chats).slice(-20) : [],
+                waiting: val.waiting || {}
               };
             } else {
-              roomState = { seats: [null, null, null, null, null], phase: "lobby", game: null, chats: [] };
+              roomState = { seats: [null, null, null, null, null], phase: "lobby", game: null, chats: [], waiting: {} };
             }
             onStateUpdated();
           });
@@ -1866,15 +2047,67 @@
           seats: newState.seats,
           phase: newState.phase,
           game: newState.game || null,
-          chats: newState.chats || []
+          chats: newState.chats || [],
+          waiting: newState.waiting || {}
         });
       } else {
         onStateUpdated();
       }
     }
 
+    function setWaitingStatus(name, isWaiting) {
+      const nextWaiting = { ...(roomState.waiting || {}) };
+      if (isWaiting) {
+        nextWaiting[name] = { name, avatar: myAvatar, ts: Date.now() };
+      } else {
+        delete nextWaiting[name];
+      }
+      if (isOnlineFirebase && roomRef) {
+        roomRef.child("waiting").set(nextWaiting);
+      } else {
+        roomState.waiting = nextWaiting;
+        onStateUpdated();
+      }
+    }
+
+    function getWaitingNames() {
+      const w = roomState.waiting || {};
+      const now = Date.now();
+      return Object.values(w)
+        .filter(item => item && item.name && (now - (item.ts || now)) < 600000)
+        .map(item => item.name);
+    }
+
     /* =====================================================================
-       5. UNO GAME ENGINE (2 TO 5 PLAYERS)
+       5. 10-SECOND AUTO-KICK IF SEATED BUT NOT READY
+       ===================================================================== */
+    setInterval(() => {
+      if (roomState.phase !== "lobby") return;
+      const now = Date.now();
+      let changed = false;
+      const nextSeats = roomState.seats.map((s) => {
+        if (!s || s.ready) return s;
+        const seatedAt = s.seatedAt || now;
+        if (now - seatedAt >= 10000) {
+          // Only the occupant's own device (or local mode) kicks to prevent double writes
+          if (s.name === myName || !isOnlineFirebase) {
+            changed = true;
+            showGlobalToast(`${s.name} otomatis keluar kursi karena belum Ready dalam 10 detik.`);
+            return null;
+          }
+        }
+        return s;
+      });
+      if (changed) {
+        saveRoomState({ ...roomState, seats: nextSeats });
+      } else if (currentScreen === "lobby") {
+        // Refresh countdown seconds on seat badges smoothly
+        renderLobbyScreen();
+      }
+    }, 1000);
+
+    /* =====================================================================
+       6. UNO GAME ENGINE (2 TO 5 PLAYERS)
        ===================================================================== */
     function buildDeck() {
       const colors = ["red", "blue", "green", "yellow"];
@@ -1891,7 +2124,6 @@
         deck.push({ id: cid++, color: "wild", value: "Wild" });
         deck.push({ id: cid++, color: "wild", value: "+4" });
       }
-      // Fisher-Yates shuffle
       for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -1910,16 +2142,20 @@
       for (const p of seated) {
         hands[p.name] = deck.splice(0, 7);
       }
-      // Pick non-wild starting card
       let topIdx = deck.findIndex(c => c.color !== "wild" && !["Skip","Rev","+2"].includes(c.value));
       if (topIdx < 0) topIdx = 0;
       const topCard = deck.splice(topIdx, 1)[0];
 
+      // Remove seated players from waiting list
+      const nextWaiting = { ...(roomState.waiting || {}) };
+      seated.forEach(p => { delete nextWaiting[p.name]; });
+
       const nextState = {
         ...roomState,
         phase: "playing",
+        waiting: nextWaiting,
         game: {
-          players: seated.map(p => ({ name: p.name, avatar: p.avatar, isBot: !!p.isBot, seatIdx: p.seatIdx })),
+          players: seated.map(p => ({ name: p.name, avatar: p.avatar, seatIdx: p.seatIdx })),
           hands,
           deck,
           discard: [topCard],
@@ -1960,11 +2196,8 @@
       let fxType = "normal";
 
       if (card.value === "Rev") {
-        if (n === 2) {
-          step = 2;
-        } else {
-          g.direction *= -1;
-        }
+        if (n === 2) step = 2;
+        else g.direction *= -1;
         fxText = "PUTAR BALIK! ⇄";
         fxType = "good";
       } else if (card.value === "Skip") {
@@ -1986,7 +2219,7 @@
         fxText = `BOOM! +4 UNTUK ${target}! 💥`;
         fxType = "dramatic";
       } else if (card.value === "Wild") {
-        fxText = `GANTI WARNA! 🌈`;
+        fxText = `GANTI WARNA! 🎨`;
         fxType = "dramatic";
       }
 
@@ -2033,7 +2266,7 @@
     }
 
     /* =====================================================================
-       6. UI RENDERERS
+       7. UI RENDERERS
        ===================================================================== */
     function switchScreen(name) {
       currentScreen = name;
@@ -2044,8 +2277,12 @@
     function renderSetupScreen() {
       document.getElementById("preview-avatar").innerHTML = renderAvatarSVG(myAvatar);
       const takenNames = new Set(
-        roomState.seats.filter(s => s && !s.isBot && s.deviceId !== DEVICE_ID).map(s => s.name)
+        roomState.seats.filter(s => s && s.deviceId !== DEVICE_ID).map(s => s.name)
       );
+
+      // Tampilkan info jika permainan sedang berjalan
+      const isPlayingNow = roomState.phase === "playing";
+      document.getElementById("setup-running-banner").classList.toggle("show", isPlayingNow);
 
       const nameList = document.getElementById("name-list");
       nameList.innerHTML = "";
@@ -2094,6 +2331,31 @@
       let mySeatIdx = -1;
       let seatedCount = 0;
       let readyCount = 0;
+      const now = Date.now();
+
+      const amInActiveGame = roomState.phase === "playing" && roomState.game && roomState.game.players.some(p => p.name === myName);
+      const isLateJoiner = roomState.phase === "playing" && !amInActiveGame;
+
+      // Overlay tunggu bagi yang terlambat masuk saat game berjalan
+      const waitOv = document.getElementById("waiting-overlay");
+      waitOv.classList.toggle("show", isLateJoiner);
+      if (isLateJoiner) {
+        const playingNames = (roomState.game && roomState.game.players)
+          ? roomState.game.players.map(p => p.name).join(", ")
+          : "keluarga";
+        document.getElementById("waiting-overlay-text").textContent =
+          `Permainan sedang berlangsung (${playingNames}). Harap tunggu sampai ronde ini selesai ya!`;
+      }
+
+      // Banner pemberitahuan jika ada yang menunggu di ruang kursi
+      const waitList = getWaitingNames().filter(n => !roomState.seats.some(s => s && s.name === n));
+      const lobbyWaitBanner = document.getElementById("lobby-waiting-banner");
+      if (roomState.phase === "lobby" && waitList.length > 0) {
+        lobbyWaitBanner.textContent = `⏳ Ada ${waitList.join(", ")} yang sedang menunggu untuk ikut main! Tunggu mereka duduk dulu sebelum mulai lagi ya.`;
+        lobbyWaitBanner.classList.add("show");
+      } else {
+        lobbyWaitBanner.classList.remove("show");
+      }
 
       slots.forEach((slot, idx) => {
         const p = roomState.seats[idx];
@@ -2108,17 +2370,28 @@
             mySeatIdx = idx;
             slot.classList.add("is-me");
           }
+          let statusText = "READY ✓";
+          let statusCls = "ready";
+          if (!p.ready) {
+            const rem = Math.max(0, 10 - Math.floor((now - (p.seatedAt || now)) / 1000));
+            statusText = `BELUM READY (${rem}d)`;
+            statusCls = rem <= 3 ? "urgent" : "waiting";
+          }
           slot.innerHTML = `
             <div class="seat-avatar">${renderAvatarSVG(p.avatar)}</div>
-            <div class="seat-name">${p.name}${p.isBot ? " 🤖" : ""}</div>
-            <div class="seat-status ${p.ready ? "ready" : "waiting"}">${p.ready ? "READY ✓" : "BELUM READY"}</div>
+            <div class="seat-name">${p.name}</div>
+            <div class="seat-status ${statusCls}">${statusText}</div>
           `;
         }
       });
 
       const readyBtn = document.getElementById("btn-ready");
       const statusPill = document.getElementById("my-seat-status");
-      if (mySeatIdx === -1) {
+      if (isLateJoiner) {
+        readyBtn.disabled = true;
+        readyBtn.textContent = "HARAP TUNGGU...";
+        statusPill.textContent = "Permainan sedang berlangsung, harap tunggu selesai";
+      } else if (mySeatIdx === -1) {
         readyBtn.disabled = true;
         readyBtn.textContent = "SAYA READY! ✓";
         statusPill.textContent = `Halo ${myName}! Tap kursi kosong untuk duduk`;
@@ -2147,9 +2420,8 @@
               clearInterval(countdownTimer);
               countdownTimer = null;
               overlay.classList.remove("show");
-              // First seated human triggers start to prevent race condition
-              const firstHuman = roomState.seats.find(s => s && !s.isBot);
-              if (!firstHuman || firstHuman.name === myName) {
+              const firstSeated = roomState.seats.find(Boolean);
+              if (!firstSeated || firstSeated.name === myName) {
                 startNewUnoGame();
               }
             }
@@ -2176,16 +2448,24 @@
         ? `🏆 Pemenang: ${g.winner}`
         : (isMyTurn ? `⭐ GILIRAN KAMU (${myName})!` : `Giliran: ${curPlayer.name}`);
 
+      // Tampilkan info jika ada pemain lain yang sedang menunggu di luar
+      const waitList = getWaitingNames().filter(n => !g.players.some(p => p.name === n));
+      const waitPill = document.getElementById("game-waiting-pill");
+      if (waitList.length > 0) {
+        waitPill.style.display = "flex";
+        waitPill.textContent = `⏳ Menunggu: ${waitList.join(", ")}`;
+      } else {
+        waitPill.style.display = "none";
+      }
+
       document.getElementById("dir-arrow").textContent = g.direction === 1 ? "↻ Searah Jarum Jam" : "↺ Berlawanan Arah";
       const colorMap = { red: "#e74c3c", blue: "#2980b9", green: "#27ae60", yellow: "#f1c40f" };
       document.getElementById("active-color-pill").style.background = colorMap[g.activeColor] || "#e74c3c";
       document.getElementById("deck-count-label").textContent = `Ambil (${g.deck.length})`;
 
-      // Discard pile
       const topCard = g.discard[g.discard.length - 1];
       document.getElementById("discard-pile-slot").innerHTML = renderCardHTML(topCard, false, true);
 
-      // FX Toast & Sound
       if (g.lastFx && g.lastFx.ts && g.lastFx.ts !== lastFxTs) {
         lastFxTs = g.lastFx.ts;
         const toast = document.getElementById("fx-toast");
@@ -2197,7 +2477,6 @@
         else SoundEngine.cardNormal();
       }
 
-      // Opponents
       const oppLayer = document.getElementById("opponents-layer");
       oppLayer.innerHTML = "";
       const opponents = g.players.filter(p => p.name !== myName);
@@ -2214,14 +2493,13 @@
           ${recentChat ? `<div class="chat-bubble-pop">${escapeHtml(recentChat.text)}</div>` : ""}
           <div class="opp-av">${renderAvatarSVG(p.avatar)}</div>
           <div class="opp-meta">
-            <div class="opp-name">${p.name}${p.isBot ? " 🤖" : ""}</div>
+            <div class="opp-name">${p.name}</div>
             <div class="opp-cards">🃏 ${count} kartu</div>
           </div>
         `;
         oppLayer.appendChild(div);
       });
 
-      // My Hand
       const handBar = document.getElementById("my-hand-bar");
       handBar.innerHTML = "";
       const myHand = g.hands[myName] || [];
@@ -2247,38 +2525,27 @@
         handBar.appendChild(cardEl);
       });
 
-      // Winner Modal
+      // Winner Modal + Informasi jika ada orang yang sedang menunggu
       const winModal = document.getElementById("winner-modal");
+      const winWaitNotice = document.getElementById("winner-waiting-notice");
       if (g.winner) {
         document.getElementById("winner-title").textContent = `${g.winner} MENANG!`;
-        document.getElementById("winner-sub").textContent = `Selamat untuk ${g.winner}! Yuk main satu ronde lagi!`;
+        document.getElementById("winner-sub").textContent = `Selamat untuk ${g.winner}!`;
+        if (waitList.length > 0) {
+          winWaitNotice.textContent = `⏳ Perhatian: ${waitList.join(", ")} sedang menunggu! Harap tunggu mereka ikut duduk di ruang kursi sebelum memulai permainan kembali ya.`;
+          winWaitNotice.classList.add("show");
+        } else {
+          winWaitNotice.classList.remove("show");
+        }
         winModal.classList.add("open");
       } else {
         winModal.classList.remove("open");
-      }
-
-      // Bot auto-turn (only executed by first seated human)
-      clearTimeout(botTurnTimer);
-      if (!g.winner && curPlayer && curPlayer.isBot) {
-        const firstHuman = g.players.find(p => !p.isBot);
-        if (!firstHuman || firstHuman.name === myName) {
-          botTurnTimer = setTimeout(() => {
-            const bHand = g.hands[curPlayer.name] || [];
-            const playIdx = bHand.findIndex(c => canPlayCard(c, topCard, g.activeColor));
-            if (playIdx >= 0) {
-              const chosen = ["red","blue","green","yellow"][Math.floor(Math.random()*4)];
-              applyCardMove(curPlayer.name, playIdx, chosen);
-            } else {
-              applyDrawMove(curPlayer.name);
-            }
-          }, 1150);
-        }
       }
     }
 
     function renderCardHTML(card, playable, isTable) {
       if (!card) return "";
-      const label = card.value === "Skip" ? "⊘" : card.value === "Rev" ? "⇄" : card.value === "Wild" ? "🌈" : card.value;
+      const label = card.value === "Skip" ? "⊘" : card.value === "Rev" ? "⇄" : card.value === "Wild" ? "🎨" : card.value;
       return `<div class="uno-card ${card.color}${playable ? " playable" : ""}" style="${isTable ? "cursor:default" : ""}">
         <div class="uno-card-corner tl">${label}</div>
         <div class="uno-card-val">${label}</div>
@@ -2306,7 +2573,14 @@
       return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
+    let prevPhase = "lobby";
     function onStateUpdated() {
+      // Beri tahu pemain yang menunggu saat permainan selesai
+      if (prevPhase === "playing" && roomState.phase !== "playing" && currentScreen === "lobby") {
+        showGlobalToast("Permainan selesai! Yuk pilih kursi sekarang!");
+      }
+      prevPhase = roomState.phase;
+
       renderSetupScreen();
       renderLobbyScreen();
       renderChatLog();
@@ -2323,8 +2597,10 @@
     }
 
     /* =====================================================================
-       7. BUTTON & INTERACTION BINDINGS
+       8. BUTTON & INTERACTION BINDINGS
        ===================================================================== */
+    document.body.addEventListener("pointerdown", () => SoundEngine.init(), { once: true });
+
     document.getElementById("btn-audio-toggle").onclick = () => {
       const on = SoundEngine.toggle();
       document.getElementById("btn-audio-toggle").textContent = on ? "🔊" : "🔇";
@@ -2333,74 +2609,72 @@
 
     document.getElementById("btn-to-lobby").onclick = () => {
       SoundEngine.clickIphone();
+      // Jika permainan sedang berlangsung & saya bukan pemain aktif, daftarkan ke antrean tunggu
+      const amPlaying = roomState.game && roomState.game.players.some(p => p.name === myName);
+      if (roomState.phase === "playing" && !amPlaying) {
+        setWaitingStatus(myName, true);
+        showGlobalToast("Permainan sedang berlangsung, harap tunggu selesai ya!");
+      }
       switchScreen("lobby");
       renderLobbyScreen();
     };
 
     document.getElementById("btn-back-setup").onclick = () => {
       SoundEngine.clickIphone();
-      // Vacate my seat when going back to change name
       const nextSeats = roomState.seats.map(s => (s && s.name === myName) ? null : s);
-      saveRoomState({ ...roomState, seats: nextSeats });
+      const nextWaiting = { ...(roomState.waiting || {}) };
+      delete nextWaiting[myName];
+      saveRoomState({ ...roomState, seats: nextSeats, waiting: nextWaiting });
       switchScreen("setup");
     };
 
     document.querySelectorAll(".seat-slot").forEach(slot => {
       slot.onclick = () => {
+        if (roomState.phase === "playing") {
+          SoundEngine.clickIphone();
+          showGlobalToast("Permainan sedang berlangsung, harap tunggu selesai ya!");
+          return;
+        }
         SoundEngine.clickIphone();
         const idx = Number(slot.dataset.seat);
         const occupant = roomState.seats[idx];
         const nextSeats = [...roomState.seats];
+        const nextWaiting = { ...(roomState.waiting || {}) };
 
         if (occupant && occupant.name === myName) {
-          // Leave seat
           nextSeats[idx] = null;
         } else if (!occupant) {
-          // Move from any previous seat to this seat
           for (let i = 0; i < 5; i++) {
             if (nextSeats[i] && nextSeats[i].name === myName) nextSeats[i] = null;
           }
-          nextSeats[idx] = { name: myName, avatar: myAvatar, ready: false, isBot: false, deviceId: DEVICE_ID };
+          nextSeats[idx] = {
+            name: myName,
+            avatar: myAvatar,
+            ready: false,
+            seatedAt: Date.now(),
+            deviceId: DEVICE_ID
+          };
+          delete nextWaiting[myName];
         }
-        saveRoomState({ ...roomState, seats: nextSeats, phase: "lobby" });
+        saveRoomState({ ...roomState, seats: nextSeats, waiting: nextWaiting, phase: "lobby" });
       };
     });
 
     document.getElementById("btn-ready").onclick = () => {
       SoundEngine.clickIphone();
       const nextSeats = roomState.seats.map(s => {
-        if (s && s.name === myName) return { ...s, ready: !s.ready };
+        if (s && s.name === myName) {
+          const nextReady = !s.ready;
+          return { ...s, ready: nextReady, seatedAt: nextReady ? s.seatedAt : Date.now() };
+        }
         return s;
       });
       saveRoomState({ ...roomState, seats: nextSeats });
     };
 
-    document.getElementById("btn-add-bot").onclick = () => {
-      SoundEngine.clickIphone();
-      const emptyIdx = roomState.seats.findIndex(s => !s);
-      if (emptyIdx === -1) return;
-      const usedNames = new Set(roomState.seats.filter(Boolean).map(s => s.name));
-      const botName = FAMILY_NAMES.find(n => !usedNames.has(n)) || ("BOT " + (emptyIdx + 1));
-      const nextSeats = [...roomState.seats];
-      nextSeats[emptyIdx] = {
-        name: botName,
-        avatar: Math.floor(Math.random() * 50),
-        ready: true,
-        isBot: true,
-        deviceId: "bot"
-      };
-      saveRoomState({ ...roomState, seats: nextSeats });
-    };
-
-    document.getElementById("btn-clear-bots").onclick = () => {
-      SoundEngine.clickIphone();
-      const nextSeats = roomState.seats.map(s => (s && s.isBot) ? null : s);
-      saveRoomState({ ...roomState, seats: nextSeats });
-    };
-
     document.getElementById("btn-leave-game").onclick = () => {
       SoundEngine.clickIphone();
-      const nextSeats = roomState.seats.map(s => s ? { ...s, ready: s.isBot } : null);
+      const nextSeats = roomState.seats.map(s => s ? { ...s, ready: false, seatedAt: Date.now() } : null);
       saveRoomState({ ...roomState, seats: nextSeats, phase: "lobby", game: null });
       switchScreen("lobby");
     };
@@ -2435,12 +2709,11 @@
     document.getElementById("btn-play-again").onclick = () => {
       SoundEngine.clickIphone();
       document.getElementById("winner-modal").classList.remove("open");
-      const nextSeats = roomState.seats.map(s => s ? { ...s, ready: s.isBot } : null);
+      const nextSeats = roomState.seats.map(s => s ? { ...s, ready: false, seatedAt: Date.now() } : null);
       saveRoomState({ ...roomState, seats: nextSeats, phase: "lobby", game: null });
       switchScreen("lobby");
     };
 
-    // Chat & Emote bindings
     const emoteGrid = document.getElementById("emote-grid");
     EMOTES.forEach(em => {
       const b = document.createElement("button");
@@ -2473,7 +2746,6 @@
       }
     });
 
-    // Boot
     renderSetupScreen();
     initFirebase();
   </script>
